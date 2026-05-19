@@ -1,0 +1,360 @@
+<div class="new-arrivals-section">
+  {% if section.settings.title != blank %}
+    <h2 class="new-arrivals__heading">{{ section.settings.title | upcase }}</h2>
+  {% endif %}
+
+  {%- liquid
+    assign current_collection = collections[section.settings.collection]
+    if current_collection != blank and current_collection.products.size > 0
+      assign products_to_loop = current_collection.products
+    else
+      assign products_to_loop = all_products
+    endif
+    
+    if section.settings.mobile_layout == 'grid'
+      assign mobile_class = 'mobile-grid-2x2'
+    else
+      assign mobile_class = 'mobile-slider'
+    endif
+  -%}
+
+  <div class="new-arrivals__grid-slider {{ mobile_class }}">
+    {% if products_to_loop.size > 0 %}
+      {% for product in products_to_loop limit: section.settings.products_to_show %}
+
+        <div class="product-card-item">
+          <div class="product-card__image-wrapper">
+            <a href="{{ product.url }}" class="product-card__main-link">
+              {% if product.featured_media != blank %}
+                <img src="{{ product.featured_media | image_url: width: 500 }}"
+                  alt="{{ product.featured_media.alt | escape }}"
+                  loading="lazy"
+                  width="500"
+                  height="600"
+                  class="product-card__image"
+                >
+              {% else %}
+                {{ "product-1" | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
+            </a>
+
+            {% if product.metafields.custom.show_new_badge.value == true %}
+              <span class="product-card__badge-new">NEW</span>
+            {% endif %}
+
+            <button type="button" class="product-card__quick-view js-dots-btn" aria-label="Quick view" data-url="{{ product.url }}">
+              <span class="dots-icon">• • •</span>
+            </button>
+
+            <a href="{{ product.url }}" class="product-card__shop-now-slide js-shop-now-btn">
+              SHOP NOW
+            </a>
+          </div>
+
+          <div class="product-card__info">
+            {% if product.vendor != blank %}
+              <span class="product-card__vendor">{{ product.vendor | upcase }}</span>
+            {% endif %}
+
+            <h3 class="product-card__title">
+              <a href="{{ product.url }}">{{ product.title | upcase }}</a>
+            </h3>
+
+            <span class="product-card__price">{{ product.price | money }}</span>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      {% for item in (1..4) %}
+        <div class="product-card-item placeholder">
+          <div class="product-card__image-wrapper">
+            {{ 'product-' | append: item | placeholder_svg_tag: "placeholder-svg" }}
+          </div>
+
+          <div class="product-card__info">
+            <span class="product-card__vendor">BRAND VENDOR</span>
+            <h3 class="product-card__title">SAMPLE PRODUCT TITLE</h3>
+            <span class="product-card__price">€50.00</span>
+          </div>
+        </div>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  {% if section.settings.show_view_all and current_collection != blank %}
+    <div class="new-arrivals__view-all-wrapper">
+      <a href="{{ current_collection.url }}" class="new-arrivals__view-all-link">View Collection</a>
+    </div>
+  {% endif %}
+</div>
+
+<style>
+  .new-arrivals__heading {
+    text-align: center;
+    font-size: 28px;
+    letter-spacing: 24%;
+    color: #1F727C;
+    margin-top: 105px;
+    margin-bottom: 30px;
+    font-weight: 600;
+  }
+
+  .new-arrivals__grid-slider {
+    display: flex;
+    margin: 0 22px;
+    gap: 15px;
+  }
+
+  .new-arrivals__grid-slider.mobile-slider {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-bottom: 15px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .new-arrivals__grid-slider.mobile-slider::-webkit-scrollbar {
+    display: none;
+  }
+  .new-arrivals__grid-slider.mobile-slider .product-card-item {
+    flex: 0 0 75%;
+    scroll-snap-align: start;
+  }
+
+  .new-arrivals__grid-slider.mobile-grid-2x2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px 52px;
+  }
+  .new-arrivals__grid-slider.mobile-grid-2x2 .product-card-item {
+    flex: none;
+  }
+
+  @media screen and (min-width: 750px) {
+    .new-arrivals__grid-slider.mobile-slider,
+    .new-arrivals__grid-slider.mobile-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      overflow-x: visible;
+      scroll-snap-type: none;
+      gap: 37px;
+      margin: 0 65px;
+    }
+    .new-arrivals__grid-slider .product-card-item {
+      flex: none !important;
+    }
+  }
+
+  .product-card__image-wrapper {
+    position: relative;
+    background-color: #f4f4f2;
+    border-radius: 4px;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+  }
+
+  .product-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .product-card__badge-new {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: #0091DA;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+    z-index: 2;
+  }
+
+  .product-card__quick-view {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease;
+    z-index: 3;
+  }
+  
+  .product-card__quick-view:hover {
+    transform: scale(1.1);
+  }
+
+  .dots-icon {
+    color: #1F727C;
+    font-size: 14px;
+    letter-spacing: -1px;
+    line-height: 1;
+    margin-top: -2px;
+  }
+
+  .product-card__shop-now-slide {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background-color: #FF8A75;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 8px 16px;
+    letter-spacing: 0.1em;
+    border-radius: 2px;
+    z-index: 2;
+    transform: translateX(-150%);
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .product-card__shop-now-slide.is-active {
+    transform: translateX(0);
+  }
+
+  .product-card__info {
+    padding: 12px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .product-card__vendor {
+    color: #1b6d71;
+    font-weight: 300;
+    font-style: Light;
+    font-size: 16px;
+    line-height: 100%;
+    text-transform: uppercase;
+  }
+
+  .product-card__title {
+    margin: 0;
+  }
+
+  .product-card__title a {
+    color: #1F727C;
+    text-decoration: none;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 14px;
+    letter-spacing: 24%;
+    text-transform: uppercase;
+  }
+
+  .product-card__price {
+    font-size: 13px;
+    color: #1F727C;
+    font-weight: 500;
+  }
+
+  .new-arrivals__view-all-wrapper {
+    text-align: center;
+    margin-top: 32px;
+    margin-bottom: 72px;
+  }
+
+  .new-arrivals__view-all-link {
+    color: #1F727C;
+    font-weight: 300;
+    font-style: Light;
+    font-size: 15px;
+    text-decoration: underline;
+    text-transform: capitalize;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const dotsButtons = document.querySelectorAll('.js-dots-btn');
+
+    dotsButtons.forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const productUrl = this.getAttribute('data-url');
+        const isMobile = window.innerWidth < 750;
+
+        if (isMobile) {
+          window.location.href = productUrl;
+        } else {
+          const parent = this.closest('.product-card__image-wrapper');
+          const shopNowBtn = parent.querySelector('.js-shop-now-btn');
+          
+          if (shopNowBtn) {
+            shopNowBtn.classList.toggle('is-active');
+          }
+        }
+      });
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "New Arrivals",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Заголовок секції",
+      "default": "Введіть заголовок секції"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Оберіть колекцію товарів"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 4,
+      "label": "Скільки товарів показувати"
+    },
+    {
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Вигляд на мобільних пристроях",
+      "options": [
+        {
+          "value": "slider",
+          "label": "Слайдер (горизонтальний скрол)"
+        },
+        {
+          "value": "grid",
+          "label": "Сітка 2х2"
+        }
+      ],
+      "default": "grid"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "default": true,
+      "label": "Показувати посилання «View Collection»"
+    }
+  ],
+  "presets": [
+    {
+      "name": "New Arrivals",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

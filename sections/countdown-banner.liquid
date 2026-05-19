@@ -1,0 +1,272 @@
+<div
+  class="countdown-banner"
+  style="background-image: url({{ section.settings.bg_image | image_url: width: 1500 }}); background-color: {{ section.settings.bg_color }};"
+>
+  <div class="countdown-banner__container">
+    <div class="countdown-banner__content">
+      {% if section.settings.subtitle != blank %}
+        <span class="countdown-banner__subtitle">{{ section.settings.subtitle }}</span>
+      {% endif %}
+
+      {% if section.settings.title != blank %}
+        <h2 class="countdown-banner__title">{{ section.settings.title }}</h2>
+      {% endif %}
+
+      {% if section.settings.button_label != blank %}
+        <a href="{{ section.settings.button_link }}" class="countdown-banner__button">{{ section.settings.button_label }}</a>
+      {% endif %}
+    </div>
+
+    <div class="countdown-banner__timer" id="Countdown-{{ section.id }}" data-date="{{ section.settings.end_date }}">
+      <div class="timer-block">
+        <span class="timer-block__num js-days">00</span>
+        <span class="timer-block__label">DAY</span>
+      </div>
+      <span class="timer-separator">:</span>
+      
+      <div class="timer-block">
+        <span class="timer-block__num js-hours">00</span>
+        <span class="timer-block__label">HOUR</span>
+      </div>
+      <span class="timer-separator">:</span>
+      
+      <div class="timer-block">
+        <span class="timer-block__num js-minutes">00</span>
+        <span class="timer-block__label">MIN</span>
+      </div>
+      <span class="timer-separator">:</span>
+      
+      <div class="timer-block">
+        <span class="timer-block__num js-seconds">00</span>
+        <span class="timer-block__label">SEC</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .countdown-banner {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    padding: 60px 20px;
+    color: #ffffff;
+    overflow: hidden;
+  }
+
+  .countdown-banner__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  @media screen and (min-width: 750px) {
+    .countdown-banner__container {
+      flex-direction: row;
+      padding: 20px 40px;
+    }
+  }
+
+  .countdown-banner__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  @media screen and (min-width: 750px) {
+    .countdown-banner__content {
+      align-items: flex-start;
+      text-align: left;
+    }
+  }
+
+  .countdown-banner__subtitle {
+    display: block;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 20px;
+    letter-spacing: 24%;
+    text-transform: uppercase;
+
+  }
+
+  .countdown-banner__title {
+    color: #fff;
+    margin: 0;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    font-weight: thin;
+    font-style: Light;
+    font-size: 34px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .countdown-banner__title {
+      font-size: 42px;
+    }
+  }
+
+  .countdown-banner__button {
+    display: inline-block;
+    background-color: #FF8674;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 28px;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    font-style: Light;
+    font-size: 15px;
+    text-transform: uppercase;
+
+  }
+
+  .countdown-banner__button:hover {
+    transform: scale(1.05);
+    background-color: #ff765e;
+  }
+
+  .countdown-banner__timer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .timer-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 60px;
+  }
+
+  .timer-block__num {
+    font-weight: 300;
+    font-style: Light;
+    font-size: 28px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .timer-block__num {
+      font-size: 48px;
+    }
+  }
+
+  .timer-block__label {
+    margin-top: 8px;
+    font-weight: 300;
+    font-style: Light;
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+  .timer-separator {
+    font-size: 28px;
+    font-weight: 300;
+    margin-top: -30px;
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const timerContainer = document.getElementById('Countdown-{{ section.id }}');
+    if (!timerContainer) return;
+
+    const endDateString = timerContainer.getAttribute('data-date');
+    const countDownDate = new Date(endDateString).getTime();
+
+    if (isNaN(countDownDate)) {
+      console.error("Countdown error: Invalid date format. Use YYYY-MM-DD");
+      return;
+    }
+
+    const daysEl = timerContainer.querySelector('.js-days');
+    const hoursEl = timerContainer.querySelector('.js-hours');
+    const minutesEl = timerContainer.querySelector('.js-minutes');
+    const secondsEl = timerContainer.querySelector('.js-seconds');
+
+    const updateTimer = function () {
+      const now = new Date().getTime();
+      const distance = countDownDate - now;
+
+      if (distance < 0) {
+        clearInterval(interval);
+        daysEl.innerText = "00";
+        hoursEl.innerText = "00";
+        minutesEl.innerText = "00";
+        secondsEl.innerText = "00";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      daysEl.innerText = days < 10 ? "0" + days : days;
+      hoursEl.innerText = hours < 10 ? "0" + hours : hours;
+      minutesEl.innerText = minutes < 10 ? "0" + minutes : minutes;
+      secondsEl.innerText = seconds < 10 ? "0" + seconds : seconds;
+    };
+
+    updateTimer();
+    const interval = setInterval(updateTimer, 1000);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Банер з таймером",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "bg_image",
+      "label": "Фонове зображення"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Фоновий колір секції",
+      "default": "#1F727C"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Малий заголовок",
+      "default": "LIMITED TIME ONLY"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Головний заголовок",
+      "default": "SALE UP TO 40% OFF"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Текст кнопки",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Посилання кнопки"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "Дата закінчення (Формат: YYYY-MM-DD)",
+      "default": "2026-12-31",
+      "info": "Вкажіть дату у форматі РРРР-ММ-ДД (наприклад: 2026-06-15)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Банер з таймером",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

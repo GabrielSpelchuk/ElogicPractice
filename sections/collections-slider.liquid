@@ -1,0 +1,188 @@
+<div class="collections-slider-section">
+  {% if section.settings.title != blank %}
+    <h2 class="collections-slider__heading">{{ section.settings.title | upcase }}</h2>
+  {% endif %}
+
+  <div class="collections-slider__container js-collections-slider">
+    {% for block in section.blocks %}
+      {%- assign collection = collections[block.settings.collection] -%}
+      
+      <div class="collections-slider__item" {{ block.shopify_attributes }}>
+        <a href="{% if collection != blank %}{{ collection.url }}{% else %}#{% endif %}" class="collections-slider__link">
+          <div class="collections-slider__image-wrapper">
+            {% if block.settings.image != blank %}
+              <img src="{{ block.settings.image | image_url: width: 600 }}" 
+                   alt="{{ block.settings.image.alt | escape }}"
+                   loading="lazy"
+                   width="400"
+                   height="500"
+                   class="collections-slider__image">
+            {% elsif collection.featured_image != blank %}
+              <img src="{{ collection.featured_image | image_url: width: 600 }}" 
+                   alt="{{ collection.featured_image.alt | escape }}"
+                   loading="lazy"
+                   width="400"
+                   height="500"
+                   class="collections-slider__image">
+            {% else %}
+              {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {% endif %}
+          </div>
+          
+          <h3 class="collections-slider__title">
+            {% if block.settings.title != blank %}
+              {{ block.settings.title }}
+            {% elsif collection != blank %}
+              {{ collection.title }}
+            {% else %}
+              Collection Title
+            {% endif %}
+          </h3>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  .collections-slider-section {
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .collections-slider__heading {
+    text-align: center;
+    font-size: 22px;
+    letter-spacing: 0.15em;
+    color: #1F727C;
+    margin-bottom: 30px;
+    font-weight: 500;
+  }
+
+  .collections-slider__container {
+    display: flex;
+    gap: 29px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .collections-slider__container::-webkit-scrollbar {
+    height: 3px;
+  }
+  .collections-slider__container::-webkit-scrollbar-thumb {
+    background-color: #1F727C;
+    border-radius: 2px;
+  }
+  .collections-slider__container::-webkit-scrollbar-track {
+    background-color: #f1f1f1;
+  }
+
+  .collections-slider__item {
+    flex: 0 0 70%;
+    scroll-snap-align: start;
+    text-align: center;
+  }
+
+  @media screen and (min-width: 480px) {
+    .collections-slider__item {
+      flex: 0 0 45%;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .collections-slider__container {
+      gap: 33px;
+      overflow-x: auto;
+    }
+    .collections-slider__item {
+      flex: 0 0 calc(25% - 15px);
+    }
+  }
+
+  .collections-slider__link {
+    text-decoration: none;
+    display: block;
+  }
+
+  .collections-slider__image-wrapper {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background-color: #f4f4f2;
+    overflow: hidden;
+    margin-bottom: 15px;
+  }
+
+  .collections-slider__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .collections-slider__item:hover .collections-slider__image {
+    transform: scale(1.04);
+  }
+
+  .collections-slider__title {
+    color: #1F727C;
+    margin: 0;
+    font-weight: 300;
+    font-style: Light;
+    font-size: 20px;
+    text-align: center;
+    text-decoration: underline;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Слайдер колекцій",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Головний заголовок секції",
+      "default": "Введіть заголовок секції"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection_block",
+      "name": "Колекція",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Оберіть колекцію"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Кастомне зображення",
+          "info": "Якщо порожнє — візьметься стандартне зображення колекції"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Кастомна назва",
+          "info": "Якщо порожнє — візьметься стандартна назва колекції"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Слайдер колекцій",
+      "blocks": [
+        { "type": "collection_block" },
+        { "type": "collection_block" },
+        { "type": "collection_block" }
+      ]
+    }
+  ]
+}
+{% endschema %}

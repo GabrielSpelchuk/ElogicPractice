@@ -9,76 +9,126 @@
  */
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "main_banner_grid_zDHEeD": {
+      "type": "main-banner",
+      "name": "Головний банер",
+      "settings": {
+        "full_width": true,
+        "image_1": "shopify://shop_images/man-adjusts-blue-tuxedo-bowtie_925x_44fe80a6-267c-418a-b856-4320828c90dc.jpg",
+        "link_1": "shopify://products/blue-silk-tuxedo",
+        "image_2": "shopify://shop_images/smiling-woman-poses_925x_31dd1ad5-926d-498d-ac3f-006aef7c243d.jpg",
+        "link_2": "shopify://products/white-cotton-shirt",
+        "image_3": "shopify://shop_images/putting-on-your-shoes_925x_487080e8-702e-492b-9758-eb17086fda26.jpg",
+        "link_3": "shopify://products/led-high-tops"
+      }
+    },
+    "best_sellers_slider_UJLAUL": {
+      "type": "best-sellers",
+      "name": "Best Sellers Сітка",
+      "settings": {
+        "title": "Best Sellers",
+        "collection": "all",
+        "products_to_show": 4,
+        "show_view_all": true
+      }
+    },
+    "countdown_banner_TPUA8r": {
+      "type": "countdown-banner",
+      "name": "Банер з таймером",
+      "settings": {
+        "bg_image": "shopify://shop_images/boots-on-blue.jpg",
+        "bg_color": "#1f727c",
+        "subtitle": "LIMITED TIME ONLY",
+        "title": "SALE UP TO 40% OFF",
+        "button_label": "SHOP NOW",
+        "button_link": "shopify://collections/all-products",
+        "end_date": "2026-12-31"
+      }
+    },
+    "new_arrived_nAFKdX": {
+      "type": "new-arrived",
+      "name": "New Arrivals",
+      "settings": {
+        "title": "new arrived",
+        "collection": "new-arrived",
+        "products_to_show": 4,
+        "mobile_layout": "grid",
+        "show_view_all": true
+      }
+    },
+    "collections_slider_J4PN4N": {
+      "type": "collections-slider",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "collection_block_Rgg9VV": {
+          "type": "collection_block",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "collection": "random-items",
+            "title": ""
           }
         },
-        "button": {
-          "type": "buttons",
+        "collection_block_3xaxAb": {
+          "type": "collection_block",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "collection": "all-products",
+            "title": ""
+          }
+        },
+        "collection_block_eHGNKE": {
+          "type": "collection_block",
+          "settings": {
+            "collection": "best-sellers",
+            "title": ""
+          }
+        },
+        "collection_block_fpWYke": {
+          "type": "collection_block",
+          "settings": {
+            "collection": "new-arrived",
+            "title": ""
+          }
+        },
+        "collection_block_rBp9tA": {
+          "type": "collection_block",
+          "settings": {
+            "collection": "",
+            "title": ""
+          }
+        },
+        "collection_block_GPXjmG": {
+          "type": "collection_block",
+          "settings": {
+            "collection": "",
+            "title": ""
+          }
+        },
+        "collection_block_3NzYxa": {
+          "type": "collection_block",
+          "settings": {
+            "collection": "",
+            "title": ""
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
+        "collection_block_Rgg9VV",
+        "collection_block_3xaxAb",
+        "collection_block_eHGNKE",
+        "collection_block_fpWYke",
+        "collection_block_rBp9tA",
+        "collection_block_GPXjmG",
+        "collection_block_3NzYxa"
       ],
+      "name": "Слайдер колекцій",
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
-      }
-    },
-    "featured_collection": {
-      "type": "featured-collection",
-      "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "title": ""
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "main_banner_grid_zDHEeD",
+    "best_sellers_slider_UJLAUL",
+    "countdown_banner_TPUA8r",
+    "new_arrived_nAFKdX",
+    "collections_slider_J4PN4N"
   ]
 }
