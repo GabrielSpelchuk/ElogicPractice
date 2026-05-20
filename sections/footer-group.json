@@ -11,8 +11,48 @@
   "name": "t:sections.footer.name",
   "type": "footer",
   "sections": {
+    "custom_footer_9LKNLY": {
+      "type": "custom-footer",
+      "blocks": {
+        "link_list_R7A8Nm": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Discover",
+            "menu": "discover"
+          }
+        },
+        "link_list_wzneyV": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Support",
+            "menu": "support"
+          }
+        },
+        "newsletter_TApF9H": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "Calling all DORINA superfans!",
+            "text": "Sign up to be the first to hear about new products and exclusive offers.",
+            "button_label": "Subscribe"
+          }
+        }
+      },
+      "block_order": [
+        "link_list_R7A8Nm",
+        "link_list_wzneyV",
+        "newsletter_TApF9H"
+      ],
+      "name": "Кастомний футер",
+      "settings": {
+        "logo": "shopify://shop_images/Logo.png",
+        "slogan": "Love your curves",
+        "copyright_text": "DORINA",
+        "show_payment_icons": true
+      }
+    },
     "footer": {
       "type": "footer",
+      "disabled": true,
       "settings": {
         "color_scheme": "scheme-1",
         "newsletter_enable": true,
@@ -30,6 +70,7 @@
     }
   },
   "order": [
+    "custom_footer_9LKNLY",
     "footer"
   ]
 }

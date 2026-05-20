@@ -1,0 +1,670 @@
+<footer class="custom-footer">
+  <div class="custom-footer__container">
+    <div class="custom-footer__brand">
+      <div class="custom-footer__logo-wrapper">
+        {% if section.settings.logo != blank %}
+          <img
+            src="{{ section.settings.logo | image_url: width: 200 }}"
+            alt="{{ shop.name }}"
+            class="custom-footer__logo"
+            loading="lazy"
+            width="160"
+            height="auto"
+          >
+        {% else %}
+          <h2 class="custom-footer__shop-name">{{ shop.name }}</h2>
+        {% endif %}
+
+        {% if section.settings.slogan != blank %}
+          <p class="custom-footer__slogan">{{ section.settings.slogan | upcase }}</p>
+        {% endif %}
+      </div>
+
+      <div class="custom-footer__socials-wrapper desktop-only">
+        <h4 class="custom-footer__heading">FOLLOW US</h4>
+        <div class="custom-footer__socials">
+          {%- if settings.social_instagram_link != blank -%}
+            <a href="{{ settings.social_instagram_link }}" class="social-link" aria-label="Instagram">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+          {%- endif -%}
+          {%- if settings.social_facebook_link != blank -%}
+            <a href="{{ settings.social_facebook_link }}" class="social-link" aria-label="Facebook">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v8h3l1-4h-4v-3a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+          {%- endif -%}
+          {%- if settings.social_youtube_link != blank -%}
+            <a href="{{ settings.social_youtube_link }}" class="social-link" aria-label="YouTube">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+              </svg>
+            </a>
+          {%- endif -%}
+          {%- if settings.social_linkedin_link != blank -%}
+            <a href="{{ settings.social_linkedin_link }}" class="social-link" aria-label="LinkedIn">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="custom-footer__socials-wrapper mobile-only-socials">
+        <h4 class="custom-footer__heading">FOLLOW US</h4>
+        <div class="custom-footer__socials">
+          {%- if settings.social_instagram_link != blank -%}
+            <a href="{{ settings.social_instagram_link }}" class="social-link" aria-label="Instagram">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+          {%- endif -%}
+          {%- if settings.social_facebook_link != blank -%}
+            <a href="{{ settings.social_facebook_link }}" class="social-link" aria-label="Facebook">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v8h3l1-4h-4v-3a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+          {%- endif -%}
+          {%- if settings.social_youtube_link != blank -%}
+            <a href="{{ settings.social_youtube_link }}" class="social-link" aria-label="YouTube">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+              </svg>
+            </a>
+          {%- endif -%}
+          {%- if settings.social_linkedin_link != blank -%}
+            <a href="{{ settings.social_linkedin_link }}" class="social-link" aria-label="LinkedIn">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    <div class="custom-footer__blocks">
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when 'link_list' %}
+            <div class="custom-footer__block footer-menu-accordion" {{ block.shopify_attributes }}>
+              <h3 class="custom-footer__heading desktop-only">{{ block.settings.heading | upcase }}</h3>
+
+              <button type="button" class="custom-footer__accordion-trigger mobile-only">
+                <span>{{ block.settings.heading | upcase }}</span>
+                <span class="accordion-icon">+</span>
+              </button>
+
+              <div class="custom-footer__accordion-content">
+                <ul class="custom-footer__menu-list">
+                  {% for link in block.settings.menu.links %}
+                    <li>
+                      <a href="{{ link.url }}">{{ link.title }}</a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+
+          {% when 'newsletter' %}
+            <div class="custom-footer__block footer-newsletter" {{ block.shopify_attributes }}>
+              <h3 class="custom-footer__heading newsletter-heading">{{ block.settings.heading }}</h3>
+              {% if block.settings.text != blank %}
+                <p class="custom-footer__newsletter-text">{{ block.settings.text }}</p>
+              {% endif %}
+
+              {% form 'customer', class: 'custom-footer__form' %}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <div class="footer-form__wrapper">
+                  <input
+                    type="email"
+                    name="contact[email]"
+                    class="footer-form__input"
+                    placeholder="Email"
+                    required
+                    autocorrect="off"
+                    autocapitalize="off"
+                  >
+                  <button type="submit" class="footer-form__submit">{{ block.settings.button_label | upcase }}</button>
+                </div>
+              {% endform %}
+            </div>
+        {% endcase %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="custom-footer__bottom">
+    <div class="custom-footer__bottom-container">
+      <div class="custom-footer__localization">
+        <span class="lang-flag">🇫🇷</span>
+        <span class="lang-arrow">⌃</span>
+      </div>
+
+      <div class="custom-footer__copyright">
+        <p>&copy; {{ 'now' | date: '%Y' }} - {{ section.settings.copyright_text | upcase }}</p>
+      </div>
+
+      <div class="custom-footer__payments">
+        {%- if section.settings.show_payment_icons -%}
+          {%- for type in shop.enabled_payment_types -%}
+            {{ type | payment_type_svg_tag: class: 'payment-icon' }}
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .custom-footer {
+    background-color: #000000;
+    color: #ffffff;
+    padding: 70px 47px 25px 47px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .custom-footer__container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 120px;
+  }
+
+  .custom-footer__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 180px;
+  }
+
+  .custom-footer__logo-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .custom-footer__logo {
+    max-width: 184px;
+    height: auto;
+    display: block;
+  }
+
+  .custom-footer__slogan {
+    margin: 15px 0 0 0;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 10px;
+    text-transform: uppercase;
+  }
+
+  .custom-footer__heading {
+    color: #ffffff;
+    margin: 0 0 25px 0;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 20px;
+    letter-spacing: 24%;
+    text-transform: uppercase;
+  }
+
+  .newsletter-heading {
+    font-family: 'Times New Roman', Times, serif;
+    text-transform: none;
+    letter-spacing: 0.03em;
+    font-size: 19px;
+    font-weight: normal;
+  }
+
+  .custom-footer__socials-wrapper {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .custom-footer__socials {
+    display: flex;
+    gap: 12px;
+  }
+
+  .social-link {
+    color: #ffffff;
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  .social-link:hover {
+    background-color: #ff8a75;
+    border-color: #ff8a75;
+  }
+
+  .custom-footer__blocks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .custom-footer__menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .custom-footer__menu-list a {
+    color: #ffffff;
+    text-decoration: none;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 14px;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+
+  .custom-footer__menu-list a:hover {
+    opacity: 1;
+  }
+
+  .custom-footer__newsletter-text {
+    color: #ffffff;
+    margin: 0 0 25px 0;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 14px;
+    line-height: 1.45;
+    opacity: 0.85;
+  }
+
+  .footer-form__wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-form__input {
+    background-color: #ffffff;
+    border: none;
+    padding: 15px;
+    font-size: 14px;
+    font-family: 'Times New Roman', Times, serif;
+    width: 100%;
+    box-sizing: border-box;
+    color: #000000;
+  }
+
+  .footer-form__submit {
+    background-color: #ff8a75;
+    color: #ffffff;
+    border: none;
+    padding: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    width: 100%;
+    text-transform: uppercase;
+    transition: background-color 0.2s;
+  }
+
+  .footer-form__submit:hover {
+    background-color: #ff765e;
+  }
+
+  .mobile-only {
+    display: none;
+  }
+  .mobile-only-socials {
+    display: none;
+  }
+  .desktop-only {
+    display: block;
+  }
+
+  .custom-footer__bottom {
+    margin-top: 60px;
+    padding-top: 25px;
+  }
+
+  .custom-footer__bottom-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .custom-footer__localization {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+
+  .custom-footer__copyright p {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: #cccccc;
+  }
+
+  .custom-footer__payments {
+    display: flex;
+    gap: 8px;
+  }
+
+  .payment-icon {
+    width: 38px;
+    height: auto;
+  }
+
+  @media screen and (max-width: 749px) {
+    .mobile-only {
+      display: flex;
+    }
+    .mobile-only-socials {
+      display: flex;
+    }
+    .desktop-only {
+      display: none;
+    }
+
+    .custom-footer {
+      padding: 40px 20px 25px 20px;
+    }
+
+    .custom-footer__container {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .custom-footer__brand {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      min-height: auto;
+      padding-bottom: 25px;
+    }
+
+    .custom-footer__brand .custom-footer__slogan {
+      text-align: left;
+    }
+
+    .mobile-only-socials .custom-footer__heading {
+      display: none;
+    }
+    .mobile-only-socials {
+      margin-top: 0;
+    }
+
+    .custom-footer__blocks {
+      grid-template-columns: 1fr;
+      gap: 0;
+      border-top: 1px solid #222222;
+    }
+
+    .footer-menu-accordion {
+      border-bottom: 1px solid #222222;
+    }
+
+    .custom-footer__accordion-trigger {
+      background: none;
+      border: none;
+      color: #ffffff;
+      width: 100%;
+      text-align: left;
+      padding: 20px 0;
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .custom-footer__accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+    }
+
+    .footer-menu-accordion.is-open .custom-footer__accordion-content {
+      max-height: 400px;
+      transition: max-height 0.3s ease-in-out;
+    }
+
+    .custom-footer__accordion-content .custom-footer__menu-list {
+      padding-bottom: 20px;
+    }
+
+    .accordion-icon {
+      font-size: 18px;
+      transition: transform 0.2s ease;
+    }
+
+    .footer-menu-accordion.is-open .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    .footer-newsletter {
+      padding: 35px 0 10px 0;
+    }
+
+    .custom-footer__bottom-container {
+      flex-direction: column;
+      gap: 20px;
+      text-align: center;
+    }
+
+    .custom-footer__bottom-container > div:nth-child(1) {
+      order: 1;
+    }
+    .custom-footer__bottom-container > div:nth-child(2) {
+      order: 2;
+    }
+    .custom-footer__bottom-container > div:nth-child(3) {
+      order: 3;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    function initFooterAccordion() {
+      if (window.innerWidth < 750) {
+        const triggers = document.querySelectorAll('.custom-footer__accordion-trigger');
+        triggers.forEach((trigger) => {
+          trigger.removeEventListener('click', toggleAccordion);
+          trigger.addEventListener('click', toggleAccordion);
+        });
+      }
+    }
+
+    function toggleAccordion() {
+      const parent = this.closest('.footer-menu-accordion');
+      parent.classList.toggle('is-open');
+    }
+
+    initFooterAccordion();
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 750) {
+        document.querySelectorAll('.footer-menu-accordion').forEach((el) => el.classList.remove('is-open'));
+      } else {
+        initFooterAccordion();
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Кастомний Футер",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Логотип футера"
+    },
+    {
+      "type": "text",
+      "id": "slogan",
+      "label": "Слоган / Текст під логотипом",
+      "default": "Love your curves"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Текст копірайту",
+      "default": "DORINA"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Показувати іконки оплати",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Меню (Колонка)",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Заголовок колонки",
+          "default": "Discover"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Оберіть меню для виводу"
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Блок підписки",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Заголовок",
+          "default": "Calling all DORINA superfans!"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Опис",
+          "default": "Sign up to be the first to hear about new products and exclusive offers."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Текст кнопки",
+          "default": "Subscribe"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Кастомний футер",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

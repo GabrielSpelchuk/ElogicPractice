@@ -13,7 +13,9 @@
       {% endif %}
 
       {% if section.settings.button_label != blank %}
-        <a href="{{ section.settings.button_link }}" class="countdown-banner__button">{{ section.settings.button_label }}</a>
+        <a href="{{ section.settings.button_link }}" class="countdown-banner__button">
+          {{- section.settings.button_label -}}
+        </a>
       {% endif %}
     </div>
 
@@ -23,19 +25,19 @@
         <span class="timer-block__label">DAY</span>
       </div>
       <span class="timer-separator">:</span>
-      
+
       <div class="timer-block">
         <span class="timer-block__num js-hours">00</span>
         <span class="timer-block__label">HOUR</span>
       </div>
       <span class="timer-separator">:</span>
-      
+
       <div class="timer-block">
         <span class="timer-block__num js-minutes">00</span>
         <span class="timer-block__label">MIN</span>
       </div>
       <span class="timer-separator">:</span>
-      
+
       <div class="timer-block">
         <span class="timer-block__num js-seconds">00</span>
         <span class="timer-block__label">SEC</span>
@@ -92,7 +94,6 @@
     font-size: 20px;
     letter-spacing: 24%;
     text-transform: uppercase;
-
   }
 
   .countdown-banner__title {
@@ -113,7 +114,7 @@
 
   .countdown-banner__button {
     display: inline-block;
-    background-color: #FF8674;
+    background-color: #ff8674;
     color: #ffffff;
     text-decoration: none;
     padding: 12px 28px;
@@ -121,7 +122,6 @@
     font-style: Light;
     font-size: 15px;
     text-transform: uppercase;
-
   }
 
   .countdown-banner__button:hover {
@@ -178,7 +178,7 @@
     const countDownDate = new Date(endDateString).getTime();
 
     if (isNaN(countDownDate)) {
-      console.error("Countdown error: Invalid date format. Use YYYY-MM-DD");
+      console.error('Countdown error: Invalid date format. Use YYYY-MM-DD');
       return;
     }
 
@@ -193,10 +193,10 @@
 
       if (distance < 0) {
         clearInterval(interval);
-        daysEl.innerText = "00";
-        hoursEl.innerText = "00";
-        minutesEl.innerText = "00";
-        secondsEl.innerText = "00";
+        daysEl.innerText = '00';
+        hoursEl.innerText = '00';
+        minutesEl.innerText = '00';
+        secondsEl.innerText = '00';
         return;
       }
 
@@ -205,10 +205,10 @@
       const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
       const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-      daysEl.innerText = days < 10 ? "0" + days : days;
-      hoursEl.innerText = hours < 10 ? "0" + hours : hours;
-      minutesEl.innerText = minutes < 10 ? "0" + minutes : minutes;
-      secondsEl.innerText = seconds < 10 ? "0" + seconds : seconds;
+      daysEl.innerText = days < 10 ? '0' + days : days;
+      hoursEl.innerText = hours < 10 ? '0' + hours : hours;
+      minutesEl.innerText = minutes < 10 ? '0' + minutes : minutes;
+      secondsEl.innerText = seconds < 10 ? '0' + seconds : seconds;
     };
 
     updateTimer();

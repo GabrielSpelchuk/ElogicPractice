@@ -1,16 +1,28 @@
 <div class="banner-container {% unless section.settings.full_width %}page-width{% endunless %}">
   <a href="{{ section.settings.link_1 }}" class="banner__item banner__item--large">
     {% if section.settings.image_1 != blank %}
-      <img src="{{ section.settings.image_1 | image_url: width: 1400 }}" alt="{{ section.settings.image_1.alt }}" loading="lazy" width="1400" height="1000">
+      <img
+        src="{{ section.settings.image_1 | image_url: width: 1400 }}"
+        alt="{{ section.settings.image_1.alt }}"
+        loading="lazy"
+        width="1400"
+        height="1000"
+      >
     {% else %}
-      {{ 'lifestyle-1' | placeholder_svg_tag: "placeholder-svg" }}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
     {% endif %}
   </a>
 
   <div class="banner__right-column">
     <a href="{{ section.settings.link_2 }}" class="banner__item">
       {% if section.settings.image_2 != blank %}
-        <img src="{{ section.settings.image_2 | image_url: width: 800 }}" alt="{{ section.settings.image_2.alt }}" loading="lazy" width="800" height="500">
+        <img
+          src="{{ section.settings.image_2 | image_url: width: 800 }}"
+          alt="{{ section.settings.image_2.alt }}"
+          loading="lazy"
+          width="800"
+          height="500"
+        >
       {% else %}
         {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
       {% endif %}
@@ -18,7 +30,13 @@
 
     <a href="{{ section.settings.link_3 }}" class="banner__item">
       {% if section.settings.image_3 != blank %}
-        <img src="{{ section.settings.image_3 | image_url: width: 800 }}" alt="{{ section.settings.image_3.alt }}" loading="lazy" width="800" height="500">
+        <img
+          src="{{ section.settings.image_3 | image_url: width: 800 }}"
+          alt="{{ section.settings.image_3.alt }}"
+          loading="lazy"
+          width="800"
+          height="500"
+        >
       {% else %}
         {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
       {% endif %}
