@@ -8,12 +8,12 @@
 
     {% if current_collection != blank and current_collection.products.size > 0 %}
       {% for product in current_collection.products limit: section.settings.products_to_show %}
-
         <div class="product-card-item">
           <div class="product-card__image-wrapper">
             <a href="{{ product.url }}" class="product-card__main-link">
               {% if product.featured_media != blank %}
-                <img src="{{ product.featured_media | image_url: width: 500 }}"
+                <img
+                  src="{{ product.featured_media | image_url: width: 500 }}"
                   alt="{{ product.featured_media.alt | escape }}"
                   loading="lazy"
                   width="500"
@@ -21,7 +21,7 @@
                   class="product-card__image js-product-card-image"
                 >
               {% else %}
-                {{ "product-1" | placeholder_svg_tag: 'placeholder-svg' }}
+                {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
               {% endif %}
             </a>
 
@@ -29,13 +29,16 @@
               <span class="product-card__badge-new">NEW</span>
             {% endif %}
 
-            <button type="button" class="product-card__quick-view js-dots-btn" aria-label="Quick view" data-url="{{ product.url }}">
+            <button
+              type="button"
+              class="product-card__quick-view js-dots-btn"
+              aria-label="Quick view"
+              data-url="{{ product.url }}"
+            >
               <span class="dots-icon">• • •</span>
             </button>
 
-            <a href="{{ product.url }}" class="product-card__shop-now-slide js-shop-now-btn">
-              SHOP NOW
-            </a>
+            <a href="{{ product.url }}" class="product-card__shop-now-slide js-shop-now-btn"> SHOP NOW </a>
           </div>
 
           <div class="product-card__info">
@@ -55,7 +58,7 @@
       {% for item in (1..4) %}
         <div class="product-card-item placeholder">
           <div class="product-card__image-wrapper">
-            {{ 'product-' | append: item | placeholder_svg_tag: "placeholder-svg" }}
+            {{ 'product-' | append: item | placeholder_svg_tag: 'placeholder-svg' }}
           </div>
 
           <div class="product-card__info">
@@ -80,7 +83,7 @@
     text-align: center;
     font-size: 28px;
     letter-spacing: 24%;
-    color: #1F727C;
+    color: #1f727c;
     margin-top: 105px;
     margin-bottom: 30px;
     font-weight: 600;
@@ -140,7 +143,7 @@
     position: absolute;
     top: 12px;
     left: 12px;
-    background-color: #0091DA;
+    background-color: #0091da;
     color: #ffffff;
     font-size: 10px;
     font-weight: bold;
@@ -162,11 +165,11 @@
     justify-content: center;
     border: none;
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
     transition: transform 0.2s ease;
     z-index: 3;
   }
-  
+
   .product-card__quick-view:hover {
     transform: scale(1.1);
   }
@@ -175,7 +178,7 @@
     position: absolute;
     bottom: 12px;
     left: 12px;
-    background-color: #FF8A75;
+    background-color: #ff8a75;
     color: #ffffff;
     text-decoration: none;
     font-size: 11px;
@@ -193,7 +196,7 @@
   }
 
   .dots-icon {
-    color: #1F727C;
+    color: #1f727c;
     font-size: 14px;
     letter-spacing: -1px;
     line-height: 1;
@@ -214,7 +217,6 @@
     font-size: 16px;
     line-height: 100%;
     text-transform: uppercase;
-
   }
 
   .product-card__title {
@@ -222,19 +224,18 @@
   }
 
   .product-card__title a {
-    color: #1F727C;
+    color: #1f727c;
     text-decoration: none;
     font-weight: 700;
     font-style: Bold;
     font-size: 14px;
     letter-spacing: 24%;
     text-transform: uppercase;
-
   }
 
   .product-card__price {
     font-size: 13px;
-    color: #1F727C;
+    color: #1f727c;
     font-weight: 500;
   }
 
@@ -245,7 +246,7 @@
   }
 
   .best-sellers__view-all-link {
-    color: #1F727C;
+    color: #1f727c;
     font-weight: 300;
     font-style: Light;
     font-size: 15px;
@@ -255,11 +256,11 @@
 </style>
 
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
+  document.addEventListener('DOMContentLoaded', function () {
     const dotsButtons = document.querySelectorAll('.js-dots-btn');
 
-    dotsButtons.forEach(btn => {
-      btn.addEventListener('click', function(e) {
+    dotsButtons.forEach((btn) => {
+      btn.addEventListener('click', function (e) {
         e.preventDefault();
         e.stopPropagation();
 
@@ -271,7 +272,7 @@
         } else {
           const parent = this.closest('.product-card__image-wrapper');
           const shopNowBtn = parent.querySelector('.js-shop-now-btn');
-          
+
           if (shopNowBtn) {
             shopNowBtn.classList.toggle('is-active');
           }
