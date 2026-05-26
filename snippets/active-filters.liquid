@@ -1,0 +1,37 @@
+{%- assign active_filters_exist = false -%}
+{%- for filter in results.filters -%}
+  {%- if filter.active_values.size > 0 or filter.min_value.value != blank or filter.max_value.value != blank -%}
+    {%- assign active_filters_exist = true -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<div class="active-facets-desktop page-width">
+  {%- if active_filters_exist -%}
+    <div class="active-filters-wrapper">
+      {%- for filter in results.filters -%}
+        {%- for filter_value in filter.active_values -%}
+          <a href="{{ filter_value.url_to_remove }}" class="active-filter-tag">
+            {{ filter.label }}: {{ filter_value.label }}
+            <span class="active-filter-remove">&#10005;</span>
+          </a>
+        {%- endfor -%}
+
+        {%- if filter.type == "price_range" -%}
+          {%- if filter.min_value.value != blank or filter.max_value.value != blank -%}
+            <a href="{{ filter.url_to_remove }}" class="active-filter-tag">
+              {{ filter.label }}:
+              {%- if filter.min_value.value -%}{{ filter.min_value.value | money }}{%- else -%}{{ filter.range_min | money }}{%- endif -%}
+              –
+              {%- if filter.max_value.value -%}{{ filter.max_value.value | money }}{%- else -%}{{ filter.range_max | money }}{%- endif -%}
+              <span class="active-filter-remove">&#10005;</span>
+            </a>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      <a href="{{ results.url }}?sort_by={{ results.sort_by }}" class="active-filters-clear">
+        CLEAR ALL
+      </a>
+    </div>
+  {%- endif -%}
+</div>

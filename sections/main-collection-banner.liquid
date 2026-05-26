@@ -1,16 +1,26 @@
-{% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
-{{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
-
-{%- style -%}
-  @media screen and (max-width: 749px) {
-    .collection-hero--with-image .collection-hero__inner {
-      padding-bottom: calc({{ settings.media_shadow_vertical_offset | at_least: 0 }}px + 2rem);
-    }
-  }
-{%- endstyle -%}
-
 <div class="collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme }} gradient">
-  <div class="collection-hero__inner page-width {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+  {%- if section.settings.show_collection_image and collection.image -%}
+    <div class="collection-hero-full-width">
+      <img
+        srcset="
+          {%- if collection.image.width >= 165 -%}{{ collection.image | image_url: width: 165 }} 165w,{%- endif -%}
+          {%- if collection.image.width >= 360 -%}{{ collection.image | image_url: width: 360 }} 360w,{%- endif -%}
+          {%- if collection.image.width >= 535 -%}{{ collection.image | image_url: width: 535 }} 535w,{%- endif -%}
+          {%- if collection.image.width >= 750 -%}{{ collection.image | image_url: width: 750 }} 750w,{%- endif -%}
+          {%- if collection.image.width >= 1070 -%}{{ collection.image | image_url: width: 1070 }} 1070w,{%- endif -%}
+          {%- if collection.image.width >= 1500 -%}{{ collection.image | image_url: width: 1500 }} 1500w,{%- endif -%}
+          {{ collection.image | image_url }} {{ collection.image.width }}w
+        "
+        src="{{ collection.image | image_url: width: 1500 }}"
+        sizes="100vw"
+        alt="{{ collection.image.alt | escape }}"
+        width="{{ collection.image.width }}"
+        height="{{ collection.image.height }}"
+      >
+    </div>
+  {%- endif -%}
+
+  <div class="collection-hero__inner page-width custom-grid-padding {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
     <div class="collection-hero__text-wrapper">
       <h1 class="collection-hero__title">
         <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
@@ -20,30 +30,156 @@
       {%- if section.settings.show_collection_description -%}
         <div class="collection-hero__description rte">{{ collection.description }}</div>
       {%- endif -%}
-    </div>
 
-    {%- if section.settings.show_collection_image and collection.image -%}
-      <div class="collection-hero__image-container media gradient">
-        <img
-          srcset="
-            {%- if collection.image.width >= 165 -%}{{ collection.image | image_url: width: 165 }} 165w,{%- endif -%}
-            {%- if collection.image.width >= 360 -%}{{ collection.image | image_url: width: 360 }} 360w,{%- endif -%}
-            {%- if collection.image.width >= 535 -%}{{ collection.image | image_url: width: 535 }} 535w,{%- endif -%}
-            {%- if collection.image.width >= 750 -%}{{ collection.image | image_url: width: 750 }} 750w,{%- endif -%}
-            {%- if collection.image.width >= 1070 -%}{{ collection.image | image_url: width: 1070 }} 1070w,{%- endif -%}
-            {%- if collection.image.width >= 1500 -%}{{ collection.image | image_url: width: 1500 }} 1500w,{%- endif -%}
-            {{ collection.image | image_url }} {{ collection.image.width }}w
-          "
-          src="{{ collection.image | image_url: width: 750 }}"
-          sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc(50vw - 130px), calc(50vw - 55px)"
-          alt="{{ collection.image.alt | escape }}"
-          width="{{ collection.image.width }}"
-          height="{{ collection.image.height }}"
-        >
-      </div>
-    {%- endif -%}
+      {% if collection.metafields.custom.subcategories != blank %}
+        <div class="collection-subcategories">
+          {% for subcategory in collection.metafields.custom.subcategories.value %}
+            <a href="{{ subcategory.url }}" class="subcategory-card">
+              {% if subcategory.image %}
+                <img
+                  src="{{ subcategory.image | image_url: width: 260 }}"
+                  alt="{{ subcategory.title }}"
+                  height=""
+                  width=""
+                >
+              {% endif %}
+              <span>{{ subcategory.titile }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
   </div>
 </div>
+
+<style>
+  .collection-hero-full-width {
+    width: 100%;
+    max-height: 400px;
+    overflow: hidden;
+    display: block;
+  }
+
+  .collection-hero-full-width img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  .collection-hero__inner {
+    margin: 49px 0;
+  }
+
+  .collection-hero__title {
+    color: #1f727c;
+    margin: 0;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 20px;
+    letter-spacing: 24%;
+    text-transform: uppercase;
+  }
+
+  .collection-hero__description {
+    margin: 0;
+    color: #1f727c;
+    font-weight: 300;
+    font-style: Light;
+    font-size: 16px;
+    margin-bottom: 32px;
+  }
+
+  .collection-subcategories {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding-bottom: 15px;
+    scrollbar-width: none;
+  }
+
+  .collection-subcategories::-webkit-scrollbar {
+    display: none;
+  }
+
+  .subcategory-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    min-width: 130px;
+    transition: opacity 0.2s;
+  }
+
+  .subcategory-card:hover {
+    opacity: 0.8;
+  }
+
+  .subcategory-card img {
+    width: 200px;
+    height: 230px;
+    object-fit: cover;
+    margin-bottom: 12px;
+  }
+
+  .subcategory-card span {
+    color: #1F727C;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 14px;
+    text-align: center;
+    text-transform: uppercase;
+
+  }
+
+  @media screen and (max-width: 749px) {
+    .collection-hero-full-width {
+      max-height: 250px;
+    }
+
+    .collection-hero__inner {
+      margin: 0;
+      margin-top: 32px;
+    }
+
+    .collection-subcategories {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      overflow-x: visible;
+      padding-bottom: 0;
+    }
+
+    .subcategory-card {
+      min-width: unset; 
+      width: 100%;
+    }
+
+    .subcategory-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 160 / 190;
+      object-fit: cover;
+      margin-bottom: 12px;
+    }
+  }
+
+  .custom-grid-padding {
+    padding-left: 72px !important;
+    padding-right: 72px !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  @media screen and (max-width: 749px) {
+    .custom-grid-padding {
+      padding-left: 16px !important;
+      padding-right: 16px !important;
+    }
+  }
+</style>
 
 {% schema %}
 {

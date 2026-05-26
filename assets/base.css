@@ -3595,3 +3595,47 @@ details-disclosure > details {
     transform: translateX(100%) scaleX(0);
   }
 }
+
+.active-filters-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 0;
+}
+
+.active-filter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #fdf5e8; /* бежевий як на скріншоті */
+  border: 1px solid #e8d9c0;
+  border-radius: 2rem;
+  padding: 0.4rem 1rem;
+  font-size: 1.3rem;
+  color: #333;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.active-filter-tag:hover {
+  background-color: #f5e8d0;
+}
+
+.active-filter-remove {
+  font-size: 1rem;
+  opacity: 0.6;
+}
+
+.active-filters-clear {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #333;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  letter-spacing: 0.05em;
+}
+
+.active-filters-clear:hover {
+  opacity: 0.7;
+}
